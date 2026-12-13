@@ -203,7 +203,7 @@ export function SignupForm({ onSubmit = defaultSubmit }: SignupFormProps) {
             />
           </div>
           <p className="hint" id={`${id}-password-hint`}>
-            At least {config.passwordMinLength} characters, with a letter and a number.
+            At least {config.passwordMinLength} characters, with a capital letter, a number and a special character.
           </p>
           {fieldError('password')}
         </div>

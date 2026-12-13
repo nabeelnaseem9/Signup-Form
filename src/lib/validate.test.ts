@@ -11,8 +11,8 @@ import {
 
 const valid: SignupValues = {
   email: 'person@example.com',
-  password: 'abcdef12',
-  confirmPassword: 'abcdef12',
+  password: 'Abcdef1!',
+  confirmPassword: 'Abcdef1!',
   terms: true,
 };
 
@@ -40,24 +40,35 @@ describe('validatePassword', () => {
     expect(validatePassword('abc123')).toBe('Password must be at least 8 characters.');
   });
 
-  it('requires a letter and a number', () => {
-    expect(validatePassword('abcdefgh')).toBe('Password needs at least one letter and one number.');
-    expect(validatePassword('12345678')).toBe('Password needs at least one letter and one number.');
+  it('requires a capital letter', () => {
+    expect(validatePassword('abcdef1!')).toBe('Password needs at least one capital letter.');
+  });
+
+  it('requires a number', () => {
+    expect(validatePassword('Abcdefg!')).toBe('Password needs at least one number.');
+  });
+
+  it('requires a special character', () => {
+    expect(validatePassword('Abcdefg1')).toBe('Password needs at least one special character (e.g. ! @ # $).');
+  });
+
+  it('accepts more than one capital letter or special character', () => {
+    expect(validatePassword('ABCdef1!@#')).toBe('');
   });
 
   it('accepts a valid password', () => {
-    expect(validatePassword('abcdef12')).toBe('');
+    expect(validatePassword('Abcdef1!')).toBe('');
   });
 });
 
 describe('validateConfirmPassword', () => {
   it('requires a value', () => {
-    expect(validateConfirmPassword('', 'abcdef12')).toBe('Please confirm your password.');
+    expect(validateConfirmPassword('', 'Abcdef1!')).toBe('Please confirm your password.');
   });
 
   it('must match the password', () => {
-    expect(validateConfirmPassword('abcdef13', 'abcdef12')).toBe('Passwords do not match.');
-    expect(validateConfirmPassword('abcdef12', 'abcdef12')).toBe('');
+    expect(validateConfirmPassword('Abcdef2!', 'Abcdef1!')).toBe('Passwords do not match.');
+    expect(validateConfirmPassword('Abcdef1!', 'Abcdef1!')).toBe('');
   });
 });
 

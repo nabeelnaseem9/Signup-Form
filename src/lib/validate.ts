@@ -29,9 +29,9 @@ export function validatePassword(value: string): string {
   if (value.length < config.passwordMinLength) {
     return `Password must be at least ${config.passwordMinLength} characters.`;
   }
-  if (!/[A-Za-z]/.test(value) || !/\d/.test(value)) {
-    return 'Password needs at least one letter and one number.';
-  }
+  if (!/[A-Z]/.test(value)) return 'Password needs at least one capital letter.';
+  if (!/\d/.test(value)) return 'Password needs at least one number.';
+  if (!/[^A-Za-z0-9]/.test(value)) return 'Password needs at least one special character (e.g. ! @ # $).';
   return '';
 }
 

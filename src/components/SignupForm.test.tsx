@@ -47,11 +47,25 @@ describe('SignupForm', () => {
     expect(screen.getByText('Please enter a valid email address.')).toBeInTheDocument();
   });
 
+  it('tells the user when the password has no capital letter or special character', async () => {
+    const { user, password } = setup();
+
+    await user.type(password, 'abcdefg1');
+    await user.tab();
+    expect(screen.getByText('Password needs at least one capital letter.')).toBeInTheDocument();
+
+    await user.clear(password);
+    await user.type(password, 'Abcdefg1');
+    expect(
+      screen.getByText('Password needs at least one special character (e.g. ! @ # $).'),
+    ).toBeInTheDocument();
+  });
+
   it('tells the user when the passwords do not match', async () => {
     const { user, password, confirm } = setup();
 
-    await user.type(password, 'abcdef12');
-    await user.type(confirm, 'abcdef13');
+    await user.type(password, 'Abcdef1!');
+    await user.type(confirm, 'Abcdef2!');
     await user.tab();
 
     expect(screen.getByText('Passwords do not match.')).toBeInTheDocument();
@@ -61,15 +75,15 @@ describe('SignupForm', () => {
     const { user, onSubmit, email, password, confirm, terms, submit } = setup();
 
     await user.type(email, '  person@example.com ');
-    await user.type(password, 'abcdef12');
-    await user.type(confirm, 'abcdef12');
+    await user.type(password, 'Abcdef1!');
+    await user.type(confirm, 'Abcdef1!');
     await user.click(terms);
     await user.click(submit);
 
     expect(onSubmit).toHaveBeenCalledWith({
       email: 'person@example.com',
-      password: 'abcdef12',
-      confirmPassword: 'abcdef12',
+      password: 'Abcdef1!',
+      confirmPassword: 'Abcdef1!',
       terms: true,
     });
     expect(await screen.findByText('Welcome aboard!')).toBeInTheDocument();
@@ -81,8 +95,8 @@ describe('SignupForm', () => {
     const { user, email, password, confirm, terms, submit } = setup(onSubmit);
 
     await user.type(email, 'person@example.com');
-    await user.type(password, 'abcdef12');
-    await user.type(confirm, 'abcdef12');
+    await user.type(password, 'Abcdef1!');
+    await user.type(confirm, 'Abcdef1!');
     await user.click(terms);
     await user.click(submit);
 
@@ -104,8 +118,8 @@ describe('SignupForm', () => {
     const { user, email, password, confirm, terms, submit } = setup();
 
     await user.type(email, 'person@example.com');
-    await user.type(password, 'abcdef12');
-    await user.type(confirm, 'abcdef12');
+    await user.type(password, 'Abcdef1!');
+    await user.type(confirm, 'Abcdef1!');
     await user.click(terms);
     await user.click(submit);
     await user.click(await screen.findByRole('button', { name: 'Sign up another account' }));
