@@ -76,6 +76,11 @@ src/
 - `code-reviewer` (`.claude/agents/code-reviewer.md`): read-only review for bugs and
   readability against these conventions. Use it before committing.
 
+## Skills
+
+- `add-form-field` (`.claude/skills/add-form-field/SKILL.md`): the checklist for adding, changing
+  or removing a form field across validation, component, styles, tests and these docs.
+
 ## Git
 
 - Remote: `origin` → https://github.com/nabeelnaseem9/Signup-Form, default branch `main`.
