@@ -68,7 +68,13 @@ src/
 - Keep source files UTF-8. Don't rewrite files with Windows PowerShell 5.1
   `Get-Content`/`Set-Content` without `-Encoding utf8`: it reads UTF-8 as ANSI and corrupts
   non-ASCII characters such as `…`.
-- `dist/`, `node_modules/` and `.claude/` are git-ignored.
+- `dist/`, `node_modules/`, `.claude/launch.json` and `.claude/settings.local.json` are
+  git-ignored. Shared Claude files, such as agents in `.claude/agents/`, are committed.
+
+## Agents
+
+- `code-reviewer` (`.claude/agents/code-reviewer.md`): read-only review for bugs and
+  readability against these conventions. Use it before committing.
 
 ## Git
 
